@@ -14,7 +14,7 @@
     button.setAttribute('aria-pressed', light ? 'true' : 'false');
     button.textContent = light ? button.dataset.light : button.dataset.dark;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', light ? '#FDF7EF' : '#272B2E');
+    if (meta) meta.setAttribute('content', light ? '#FDF7EF' : '#1A1E20');
     if (save) {
       try { window.localStorage.setItem(key, light ? 'light' : 'dark'); } catch (_) {}
     }
@@ -22,4 +22,16 @@
   button.hidden = false;
   apply(false);
   button.addEventListener('click', function () { light = !light; apply(true); });
+  var navButton = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (navButton && nav) {
+    function setOpen(open) { navButton.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    navButton.hidden = false;
+    navButton.addEventListener('click', function () { setOpen(navButton.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navButton.getAttribute('aria-expanded') === 'true') { setOpen(false); navButton.focus(); }
+    });
+  }
+
 }());
+
